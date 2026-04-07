@@ -1,0 +1,351 @@
+{
+  "info": {
+    "_postman_id": "a072ed4e-d675-4e87-b807-ebaa0b30765b",
+    "name": "WeatherAPI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "6906805"
+  },
+  "item": [
+    {
+      "name": "currentWeatherDetails",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Verify the response Status code is for the api call\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.weatherapi.com/v1/current.json?key=525cc6d19b8546c2ba833957260704&q=Sydney&aqi=yes",
+          "protocol": "https",
+          "host": [
+            "api",
+            "weatherapi",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "current.json"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "525cc6d19b8546c2ba833957260704"
+            },
+            {
+              "key": "q",
+              "value": "Sydney"
+            },
+            {
+              "key": "aqi",
+              "value": "yes"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "AssigingValuefromJsonData",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "",
+              "// Parse response once",
+              "var jsonData = pm.response.json();",
+              "",
+              "// Extract temperature in Celsius",
+              "let temperature = jsonData.current.temp_c;",
+              "",
+              "// Store in environment variable",
+              "pm.environment.set(\"current_temperature_c\", temperature);",
+              "",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.weatherapi.com/v1/current.json?key=525cc6d19b8546c2ba833957260704&q=Sydney&aqi=yes",
+          "protocol": "https",
+          "host": [
+            "api",
+            "weatherapi",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "current.json"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "525cc6d19b8546c2ba833957260704"
+            },
+            {
+              "key": "q",
+              "value": "Sydney"
+            },
+            {
+              "key": "aqi",
+              "value": "yes"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TemperatureinConsole",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Parse response once",
+              "var jsonData = pm.response.json();",
+              "",
+              "// Extract temperature in Celsius",
+              "let temperature = jsonData.current.temp_c;",
+              "",
+              "// Store in environment variable",
+              "pm.environment.set(\"current_temperature_c\", temperature);",
+              "",
+              "",
+              "// Log for debugging",
+              "console.log(\"Temperature in Celsius:\", temperature);",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.weatherapi.com/v1/current.json?key=525cc6d19b8546c2ba833957260704&q=Sydney&aqi=yes",
+          "protocol": "https",
+          "host": [
+            "api",
+            "weatherapi",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "current.json"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "525cc6d19b8546c2ba833957260704"
+            },
+            {
+              "key": "q",
+              "value": "Sydney"
+            },
+            {
+              "key": "aqi",
+              "value": "yes"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "TemperatureinTestResult",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "",
+              "// Parse response once",
+              "var jsonData = pm.response.json();",
+              "",
+              "// Extract temperature in Celsius",
+              "let temperature = jsonData.current.temp_c;",
+              "",
+              "// Store in environment variable",
+              "pm.environment.set(\"current_temperature_c\", temperature);",
+              "",
+              "// Show temperature value in test results",
+              "pm.test(\"Temperature in Celsius: \" + temperature, function () {",
+              "    pm.expect(temperature).to.be.a(\"number\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.weatherapi.com/v1/current.json?key=525cc6d19b8546c2ba833957260704&q=Sydney&aqi=yes",
+          "protocol": "https",
+          "host": [
+            "api",
+            "weatherapi",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "current.json"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "525cc6d19b8546c2ba833957260704"
+            },
+            {
+              "key": "q",
+              "value": "Sydney"
+            },
+            {
+              "key": "aqi",
+              "value": "yes"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "AirQuality",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "",
+              "",
+              "// Parse response once",
+              "var jsonData = pm.response.json();",
+              "",
+              "// Extract and store air quality fields",
+              "let airQuality = jsonData.current.air_quality;",
+              "",
+              "pm.environment.set(\"aq_co\", airQuality.co);",
+              "pm.environment.set(\"aq_no2\", airQuality.no2);",
+              "pm.environment.set(\"aq_o3\", airQuality.o3);",
+              "pm.environment.set(\"aq_so2\", airQuality.so2);",
+              "pm.environment.set(\"aq_pm2_5\", airQuality[\"pm2_5\"]);",
+              "pm.environment.set(\"aq_pm10\", airQuality.pm10);",
+              "pm.environment.set(\"aq_us_epa_index\", airQuality[\"us-epa-index\"]);",
+              "pm.environment.set(\"aq_gb_defra_index\", airQuality[\"gb-defra-index\"]);",
+              "",
+              "// Display air quality values in test results",
+              "pm.test(\"Air Quality - CO: \" + airQuality.co, function () {",
+              "    pm.expect(airQuality.co).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Air Quality - NO2: \" + airQuality.no2, function () {",
+              "    pm.expect(airQuality.no2).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Air Quality - O3: \" + airQuality.o3, function () {",
+              "    pm.expect(airQuality.o3).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Air Quality - SO2: \" + airQuality.so2, function () {",
+              "    pm.expect(airQuality.so2).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Air Quality - PM2.5: \" + airQuality[\"pm2_5\"], function () {",
+              "    pm.expect(airQuality[\"pm2_5\"]).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Air Quality - PM10: \" + airQuality.pm10, function () {",
+              "    pm.expect(airQuality.pm10).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Air Quality - US EPA Index: \" + airQuality[\"us-epa-index\"], function () {",
+              "    pm.expect(airQuality[\"us-epa-index\"]).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Air Quality - GB DEFRA Index: \" + airQuality[\"gb-defra-index\"], function () {",
+              "    pm.expect(airQuality[\"gb-defra-index\"]).to.be.a(\"number\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api.weatherapi.com/v1/current.json?key=525cc6d19b8546c2ba833957260704&q=Sydney&aqi=yes",
+          "protocol": "https",
+          "host": [
+            "api",
+            "weatherapi",
+            "com"
+          ],
+          "path": [
+            "v1",
+            "current.json"
+          ],
+          "query": [
+            {
+              "key": "key",
+              "value": "525cc6d19b8546c2ba833957260704"
+            },
+            {
+              "key": "q",
+              "value": "Sydney"
+            },
+            {
+              "key": "aqi",
+              "value": "yes"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+version: 2.1
+
+jobs:
+  postman-tests:
+    docker:
+      - image: cimg/node:18.0
+
+    steps:
+      - checkout
+
+      - run:
+          name: Install Newman
+          command: npm install -g newman
+
+      - run:
+          name: Run API Tests
+          command: |
+            newman run weatherapi.postman_collection.json \
+            -e weatherapi.postman_collection.json \
+            
+
+workflows:
+  version: 2
+  run-tests:
+    jobs:
+      - postman-tests
